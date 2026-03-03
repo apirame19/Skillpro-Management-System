@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillPro Branch</title>
+  <style>
+    html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    flex: 1; /* This makes the main content expand to fill available space */
+}
+
+/* Footer stays at bottom */
+.footer {
+    flex-shrink: 0;
+}
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: #007bff;
+    }
+
+    /* ===== Header ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 50px;
+  background-color: #003366;
+  box-shadow: 0 4px 6px rgba(34, 179, 143, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo img { height: 50px; }
+
+.logo-text {
+  font-size: 1.7em;
+  font-weight: bold;
+  color: #fff;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li { position: relative; }
+
+.nav a {
+  font-weight: bold;
+  transition: color 0.3s;
+  display: block;
+  padding: 8px 12px;
+  color: #fff;  /* Always white */
+  text-decoration: none;
+}
+
+.nav a:hover { color: #228fc6ff; }
+    /* ===== Page Title ===== */
+    .page-title {
+      text-align: center;
+      padding: 50px 20px 20px 20px;
+      background-color: #e0f0ff;
+      border-bottom: 3px solid #007bff;
+    }
+
+    .title-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .title-container img {
+      height: 80px;
+    }
+
+    .page-title h1 {
+      font-size: 2.8em;
+      color: #007bff;
+      margin: 0;
+    }
+/* ===== Dropdown Styles ===== */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* Stronger shadow */
+      border-radius: 6px;
+      min-width: 200px;
+      padding: 8px 0;
+      z-index: 200;
+      overflow: hidden;
+      border-top: 3px solid #007bff; /* Accent border */
+    }
+
+    .dropdown-menu a {
+      padding: 12px 20px;
+      font-weight: 400;
+      color: #002D62; /* Deep Navy text */
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .dropdown-menu a:hover {
+      background: #007bff; /* Vibrant Blue background */
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    /* ===== Branch Section ===== */
+    .branch-section {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .branch-images {
+      flex: 1 1 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .branch-images img {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      border-radius: 15px;
+      border: 3px solid #007bff;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .branch-images img:hover {
+      transform: scale(1.05);
+    }
+
+    .branch-info {
+      flex: 1 1 500px;
+      line-height: 1.7;
+    }
+
+    .branch-info h2 {
+      font-size: 2em;
+      color: #007bff;
+      margin-bottom: 15px;
+    }
+
+    .branch-info p {
+      font-size: 1.1em;
+      margin-bottom: 15px;
+    }
+     /* ===== Branches Section ===== */
+    .branches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .branch-card {
+      background-color: #fff;
+      padding: 20px;
+      flex: 1 1 250px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      border: 2px solid #003366;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+
+    .branch-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .branch-card h3 {
+  color: #003366;
+  margin-bottom: 15px;
+  font-size: 1.8em; /* increased from default */
+  font-weight: bold;
+}
+
+.branch-card p {
+  font-size: 1.2em; /* increased from default */
+  color: #333;
+  font-weight: 500;
+}
+
+    /* ===== Footer ===== */
+.footer {
+  background-color: #003366;
+  color: #fff;
+  padding: 10px 50px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: auto; /* pushes footer to bottom */
+}
+
+.footer-logo-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-logo-section img { height: 50px; }
+
+.footer-info { display: flex; flex-direction: column; }
+
+.footer-text {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #fff;
+}
+
+.footer-copyright {
+  font-size: 0.9em;
+  color: #ccc;
+}
+.footer-center {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.quicklinks-title {
+  color: #FFC107;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.quicklinks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.quicklinks a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.quicklinks a:hover { color: #FFC107; }
+
+.social-links img {
+  width: 35px;
+  height: 35px;
+  margin-left: 15px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.social-links img:hover { transform: scale(1.2); }
+
+    @media(max-width: 1000px) {
+      .branch-section {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .branch-images img {
+        max-width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+<header class="header">
+  <div class="logo">
+    <img src="Gemini_Generated_Image_nirq6cnirq6cnirq.png" alt="SkillPro Logo">
+    <span class="logo-text">SkillPro Institute</span>
+  </div>
+  <nav class="nav">
+    <ul>
+      <li><a href="index.php">Home</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+
+     <!-- Dropdown Menu for Branches -->
+       <li class="dropdown">
+          <a href="#">Branch <span style="font-size:0.8em;">&#9662;</span></a> <div class="dropdown-menu">
+            <a href="branch.html?branch=colombo">Colombo Branch</a>
+            <a href="branch.html?branch=kandy">Kandy Branch</a>
+            <a href="branch.html?branch=matara">Matara Branch</a>
+          </div>
+        </li>
+
+      <li><a href="public_courses.php">Courses</a></li>
+      <li><a href="contact.php">Contact Us</a></li>
+
+      <!-- Login Dropdown -->
+      <li class="dropdown">
+        <a href="#">Login ▾</a>
+        <div class="dropdown-menu">
+          <a href="admin-login.html">Admin</a>
+          <a href="instructor-login.php">Instructor</a>
+          <a href="student-login.php">Student</a>
+        </div>
+      </li>
+
+      <li><a href="create-account-students.php">Sign Up</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <!-- Page Title -->
+  <section class="page-title">
+    <div class="title-container">
+      <img src="Gemini_Generated_Image_nirq6cnirq6cnirq.png" alt="SkillPro Logo">
+      <h1 id="branch-title">Branch Details</h1>
+    </div>
+  </section>
+
+  <!-- Branch Section -->
+  <section class="branch-section">
+    <div class="branch-images">
+      <img id="branch-image" src="" alt="Branch Image">
+    </div>
+    <div class="branch-info" id="branch-info">
+      <!-- Branch info will load here dynamically -->
+    </div>
+  </section>
+
+  <!-- Branches -->
+  <section class="branches">
+    
+    <a href="branch.html?branch=colombo" class="branch-card">
+      <h3>Colombo Branch</h3>
+      <p>123 Main Street, Colombo 03, Sri Lanka</p>
+    </a>
+    <a href="branch.html?branch=kandy" class="branch-card">
+      <h3>Kandy Branch</h3>
+      <p>45 Temple Road, Kandy, Sri Lanka</p>
+    </a>
+   <a href="branch.html?branch=matara" class="branch-card">
+      <h3>Matara Branch</h3>
+      <p>78 Beach Road, Matara, Sri Lanka</p>
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo-section">
+      <img src="Gemini_Generated_Image_nirq6cnirq6cnirq.png" alt="SkillPro Institute">
+      <div class="footer-info">
+        <span class="footer-text">SkillPro Institute</span>
+        <span class="footer-copyright">&copy; 2025 SkillPro. All rights reserved.</span>
+      </div>    <!-- Center: Quick Links -->
+    <div class="footer-center">
+      <h3 class="quicklinks-title">Quick Links</h3>
+      <ul class="quicklinks">
+        <li><a href="index.php">Home</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="branch.html?branch=colombo">Branch</a></li>
+        <li><a href="contact.php">Contact</a></li>
+      </ul>
+    </div>
+
+    </div>
+    <div class="social-links">
+      <a href="#"><img src="10464408.png" alt="Facebook"></a>
+      <a href="#"><img src="sl_z_072523_61700_01.jpg" alt="Twitter"></a>
+      <a href="#"><img src="download.jpeg" alt="LinkedIn"></a>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+  <!-- JavaScript for dynamic branch content -->
+  <script>
+    const branches = {
+      colombo: {
+        title: "Colombo Branch",
+        image: "Gemini_Generated_Image_y783a6y783a6y783 (1).png",
+        info: `
+          <p>The Colombo Branch sets new standards in private sector education by providing a state-of-the-art campus in the heart of Colombo. Working in partnership with leading universities, this facility offers students an unparalleled environment for learning and teaching.</p>
+          <p>Facilities include modern classrooms, libraries, computer labs, engineering labs, student recreation, cafeteria, gym, and a swimming pool.</p>
+          <p>Address: 123 Main Street, Colombo 03</p>
+          <p>Email: colombo@skillpro.edu.lk</p>
+          <p>Phone: +94 11 1234567</p>
+          <p>Fax: +94 11 7654321</p>
+        `
+      },
+      kandy: {
+        title: "Kandy Branch",
+        image: "Gemini_Generated_Image_y783a6y783a6y783.png",
+        info: `
+          <p>The Kandy Branch provides a modern learning environment with top-notch facilities for students in the central province of Sri Lanka.</p>
+          <p>Facilities include classrooms, labs, libraries, student recreational areas, and cafeteria.</p>
+          <p>Address: 45 Temple Road, Kandy</p>
+          <p>Email: kandy@skillpro.edu.lk</p>
+          <p>Phone: +94 81 1234567</p>
+          <p>Fax: +94 81 7654321</p>
+        `
+      },
+      matara: {
+        title: "Matara Branch",
+        image: "Gemini_Generated_Image_5nyimc5nyimc5nyi.png",
+        info: `
+          <p>The Matara Branch offers a comprehensive education environment for students in the southern region of Sri Lanka.</p>
+          <p>Facilities include classrooms, labs, libraries, student recreational areas, and cafeteria.</p>
+          <p>Address: 78 Beach Road, Matara</p>
+          <p>Email: matara@skillpro.edu.lk</p>
+          <p>Phone: +94 41 1234567</p>
+          <p>Fax: +94 41 7654321</p>
+        `
+      }
+    };
+
+    // Get branch from query string
+    const params = new URLSearchParams(window.location.search);
+    const branchKey = params.get('branch') || 'colombo'; // default to colombo
+
+    const branchTitle = document.getElementById('branch-title');
+    const branchImage = document.getElementById('branch-image');
+    const branchInfo = document.getElementById('branch-info');
+
+    if (branches[branchKey]) {
+      branchTitle.textContent = branches[branchKey].title;
+      branchImage.src = branches[branchKey].image;
+      branchImage.alt = branches[branchKey].title;
+      branchInfo.innerHTML = branches[branchKey].info;
+    }
+  </script>
+</body>
+</html>

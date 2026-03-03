@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Management - SkillPro Institute</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 0; }
+    h1 { text-align: center; color: #007bff; margin-top: 20px; }
+    .container { width: 90%; margin: auto; padding: 20px; background: #fff; border: 2px solid #007bff; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    th { background: #007bff; color: #fff; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    .form-section { margin-top: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+    label { display: block; margin-bottom: 6px; font-weight: bold; }
+    input, select { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 10px 20px; background: #007bff; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .action-btn { padding: 5px 12px; border-radius: 6px; cursor: pointer; }
+    .edit-btn { background: #28a745; color: #fff; border: none; }
+    .delete-btn { background: #dc3545; color: #fff; border: none; }
+  </style>
+</head>
+<body>
+
+  <h1>Student Management</h1>
+  <div class="container">
+    <!-- Display Students Table -->
+    <h2>Student Records</h2>
+    <table>
+      <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Mode</th><th>Action</th>
+      </tr>
+      <!-- Example Static Data (Replace with PHP MySQL Loop) -->
+      <tr>
+        <td>1</td><td>A. Kumar</td><td>a.kumar@mail.com</td><td>Advanced Java</td><td>Online</td>
+        <td>
+          <button class="action-btn edit-btn">Edit</button>
+          <button class="action-btn delete-btn">Delete</button>
+        </td>
+      </tr>
+      <tr>
+        <td>2</td><td>P. Geetha</td><td>p.geetha@mail.com</td><td>Python Basics</td><td>On-site</td>
+        <td>
+          <button class="action-btn edit-btn">Edit</button>
+          <button class="action-btn delete-btn">Delete</button>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Add Student Form -->
+    <div class="form-section">
+      <h2>Add New Student</h2>
+      <form action="student_crud.php" method="POST">
+        <label for="name">Full Name</label>
+        <input type="text" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" name="email" required>
+
+        <label for="course">Course</label>
+        <select name="course" required>
+          <option value="Advanced Java">Advanced Java</option>
+          <option value="Python Basics">Python Basics</option>
+          <option value="Web Development">Web Development</option>
+        </select>
+
+        <label for="mode">Mode</label>
+        <select name="mode" required>
+          <option value="Online">Online</option>
+          <option value="On-site">On-site</option>
+        </select>
+
+        <button type="submit" name="add">Add Student</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
